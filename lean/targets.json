@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-093522-BC74-RefinedBMV44ProductAllDimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d$ be a positive integer and let $A,B\\in M_d(\\mathbb C)$ be positive semidefinite matrices. Let $\\mathcal W_{4,4}$ be the set of all $\\binom{8}{4}=70$ ordered words with four copies of each of two letters. For $w\\in\\mathcal W_{4,4}$, write $w(A,B)$ for the matrix product obtained by substituting $A$ and $B$ for the two letters and multiplying in word order.\n\nDoes the inequality\n$$\n\\operatorname{Tr}\\bigl((AB)^4\\bigr)\\le\n\\frac{1}{70}\\sum_{w\\in\\mathcal W_{4,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n$$\nhold for every such $d,A,B$? Here $\\operatorname{Tr}$ is the ordinary matrix trace. The word average is real because reversing a word conjugates its trace. The trace on the left is real by taking adjoints and using cyclicity. The Lean target compares real parts and includes $d=0$, where both sides are zero.",
+          "title": "The refined Bessis–Moussa–Villani product lower bound at (4,4) in all finite dimensions",
+          "value": "Extends the product trace comparison from dimension two to arbitrary finite dimension at the first equal bidegree beyond the paper's three-dimensional bounds. Lemma 2 makes it a sufficient condition for the refined conjecture's exponential lower bound at (4,4)."
+        },
+        "zh": {
+          "statement": "设 $d$ 为任意正整数，$A,B\\in M_d(\\mathbb C)$ 为正半定矩阵。令 $\\mathcal W_{4,4}$ 为由两种字母各出现四次构成的全部 $\\binom{8}{4}=70$ 个有序字。对每个 $w\\in\\mathcal W_{4,4}$，令 $w(A,B)$ 表示用 $A,B$ 代替这两种字母后，按照字母顺序相乘所得的矩阵。\n\n对所有这样的 $d,A,B$，是否都有\n$$\n\\operatorname{Tr}\\bigl((AB)^4\\bigr)\\le\n\\frac{1}{70}\\sum_{w\\in\\mathcal W_{4,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n$$\n成立？这里 $\\operatorname{Tr}$ 是通常的矩阵迹。反转字的顺序会将其迹变为复共轭，因此右侧的平均值为实数。由取伴随和迹的循环性，左侧也是实数。Lean 目标比较两侧的实部，并包含两侧都为零的 $d=0$ 情形。",
+          "title": "精细 Bessis–Moussa–Villani 不等式在任意有限维的 (4,4) 乘积迹下界",
+          "value": "在原文三维结果之后的首个等次数情形，将乘积迹比较从二维推广到任意有限维。按引理 2，这是精细猜想在 (4,4) 的指数迹下界的充分条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Hägele"
+        ],
+        "locator": "arXiv:2611.00129v1, p. 2, §1, (Eₙ,ₘ) at n=m=4 and Theorem 2. See p. 3, Lemma 2, and p. 8, §7(iii).",
+        "path": "README.md",
+        "prior_credit": "Daniel Hägele states the product comparison and proves its (4,4) case through dimension two in Theorem 2. The TrureTuring proof RefinedBMV.product_bound44 establishes it for all finite dimensions, including singular positive semidefinite inputs, at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "1b5f08eb94ec9eb4dd9cb57ed1281c6c2b7e27bd",
+        "sha256": "0850f23866efff3c5f802409988af523fd6574deb7c2783b5cf2fbb3fc2561f4"
+      },
+      "state": "preparing",
+      "target_digest": "3b6f4a70127eb449372dc5d6b348f584e150ea8f122785d261f626829f1c103e"
+    }
+  }
 }
