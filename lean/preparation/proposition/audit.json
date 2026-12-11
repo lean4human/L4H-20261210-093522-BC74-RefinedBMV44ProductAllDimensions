@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One-dimensional matrices are included. At dimension zero all matrix traces are zero, so adding that case leaves the positive-dimensional statement equivalent.",
+      "clause": "positive-finite-dimensions-and-inputs",
+      "conclusion": "For each such pair the fourth power of the ordered product supplies the lower side. The comparison is with the average of all ordered word traces.",
+      "definitions": "A matrix with both indices in the finite type of the stated size and entries in the complex numbers is precisely the square matrix in the source.",
+      "dependencies": "The domain and hypotheses use the standard matrix and positive semidefiniteness definitions from Mathlib. The target needs no imported proof of the comparison.",
+      "hypotheses": "There are two independent positive semidefiniteness assumptions. Both matrices may be singular, and they need neither commute nor share an eigenbasis.",
+      "nonvacuity": "The identity matrix is a positive semidefinite input in every positive dimension. Choosing a zero matrix also supplies admissible singular inputs.",
+      "quantifiers": "The source asks about every positive finite dimension and every pair of matrices of that common size. The natural number binder adds the harmless empty dimension.",
+      "scope_and_credit": "The positive semidefinite product comparison is stated by Daniel Hägele in Section One. His Theorem Two proves the four-and-four specialization through dimension two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-count clauses produce the unique single-letter list of the specified length. With both counts zero the list contains just the empty word.",
+      "clause": "ordered-words-and-count",
+      "conclusion": "The four-and-four list therefore gives exactly the seventy summands in the normalized trace of the coefficient word sum on page two.",
+      "definitions": "Each recursive branch prepends its designated first letter and removes one from the corresponding remaining count. The two branches are disjoint by their first letters.",
+      "dependencies": "The list construction requires only Boolean labels, finite lists and natural number recursion. Finite word enumeration is explicit in the target.",
+      "hypotheses": "The counts are fixed at four each in the mean. Equal matrices or coincident evaluations leave the seventy position patterns with their original multiplicities.",
+      "nonvacuity": "Both the alternating word and the word with the first four letters grouped before the last four occur in the enumerated list.",
+      "quantifiers": "The word list enumerates every arrangement of four first letters and four second letters. This list is independent of the dimension and the chosen matrices.",
+      "scope_and_credit": "Hägele defines the normalized word average on page two. The Lean recursion realizes that definition through first-letter cases without taking cyclic representatives.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word evaluates to the identity for recursion. Full words all have length eight, so the empty word contributes no term to the average.",
+      "clause": "ordered-matrix-evaluation",
+      "conclusion": "The evaluated matrices are exactly the ordered products in the paper. Matrix multiplication associativity gives the same product under the recursive parenthesization.",
+      "definitions": "The first Boolean label maps to the first matrix and the second label maps to the second matrix. Each factor left-multiplies the evaluation of its tail.",
+      "dependencies": "Evaluation uses Mathlib matrix multiplication and the identity matrix. The later trace uses the sum of the diagonal entries in the finite matrix.",
+      "hypotheses": "Square matrices of the same size admit all the indicated multiplications. Evaluation itself requires neither semidefiniteness nor commutativity.",
+      "nonvacuity": "The alternating word evaluates to the fourth power of the product of the first matrix with the second matrix, the comparison word in the paper.",
+      "quantifiers": "The evaluator is defined for every word and pair of equal-sized square matrices. The statement uses it for precisely the fixed four-and-four word list.",
+      "scope_and_credit": "This definition implements Hägele’s ordered products directly. The ordinary trace in the source is taken after evaluation of each of the seventy words.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is the positive constant seventy independently of size or rank. Both sides are zero when one factor is zero or the dimension is empty.",
+      "clause": "normalized-inequality",
+      "conclusion": "The fourth power of the product has trace at most the word mean. The manuscript places that lower value on the left, reversing the paper’s written order of sides while keeping their comparison.",
+      "definitions": "The mean divides the sum of the real parts of the seventy ordinary matrix traces by seventy. Linearity makes this the real part of the source’s normalized trace.",
+      "dependencies": "The statement uses the word definitions, ordinary trace, the real-part map and ordinary real division. The cited product proof yields the same inequality after multiplication by seventy.",
+      "hypotheses": "Both letter counts equal four, so the spectral power of the first factor in the paper is the first power, including for singular inputs.",
+      "nonvacuity": "For identity inputs in dimension one both sides are one, so the comparison has admissible nonzero values as well as the zero boundary.",
+      "quantifiers": "The comparison is universal over the two positive semidefinite factors and their common dimension. The choice of product word is fixed by the two letter counts.",
+      "scope_and_credit": "Page two of Hägele’s preprint gives this product comparison. Lemma Two gives its implication to the separately registered exponential lower bound. The complete product proof is credited to Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the empty dimension the trace is an empty sum, so the alternating trace and every summand of the mean equal zero.",
+      "clause": "real-traces-and-empty-dimension",
+      "conclusion": "The sum of word traces is real by reversal. The conjugate of the alternating trace is the trace of the cyclic shift, so that trace is also real and real parts preserve the comparison.",
+      "definitions": "A product’s adjoint reverses the word in the Hermitian factors. Taking the adjoint conjugates its trace, while reversal permutes the word list.",
+      "dependencies": "This correspondence uses conjugation of trace by adjoints, cyclicity of trace and linearity of real part across a finite sum.",
+      "hypotheses": "Positive semidefiniteness gives Hermitian factors, the only input property needed for the trace reality check. No inverse of a matrix is used.",
+      "nonvacuity": "Positive-dimensional identity inputs satisfy both hypotheses. The extra empty dimension does not eliminate or restrict any positive-dimensional examples.",
+      "quantifiers": "Hermitian symmetry of the factors yields the trace reality arguments for every allowed pair. The extra zero-dimensional case is forced to equality.",
+      "scope_and_credit": "These checks justify the real-valued Lean formulation of Hägele’s inequality. The proof of the inequality itself is the separately cited fixed Trureturing declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ad152b24b58d116b378dd6341a6ce5044a009d9e6cd07811d8b917dbdb8c6d9d",
+  "repository": "lean4human/L4H-20261210-093522-BC74-RefinedBMV44ProductAllDimensions",
+  "reviewer_operation": "site-review-URGg1PceYbDkcgWaNoD2Shu0F6OqgvaB6jRUWOe6wHo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction states a normalized word trace comparison for positive semidefinite factors and defines the normalized average. Fixing both counts at four makes the spectral power one and yields a mean over exactly seventy words with the trace of the fourth power of the product as the lower side. The frozen statement accounts for every finite dimension, both hypotheses, word multiplicities, the order of multiplication, trace reality and the harmless empty dimension. Theorem Two supplies only the dimension-at-most-two coverage at these counts. The third remark of Section Seven names the uncovered three-dimensional case. The exponential inequality stated separately in the same introduction follows by Lemma Two and is outside this registration.",
+  "source_digest": "0850f23866efff3c5f802409988af523fd6574deb7c2783b5cf2fbb3fc2561f4",
+  "target_id": "proposition"
+}

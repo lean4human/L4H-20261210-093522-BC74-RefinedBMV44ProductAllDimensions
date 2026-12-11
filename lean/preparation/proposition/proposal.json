@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be a positive integer and let $A,B\\in M_d(\\mathbb C)$ be positive semidefinite matrices.",
+      "id": "positive-finite-dimensions-and-inputs",
+      "lean_fragment": "∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ),\n    A.PosSemidef → B.PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal W_{4,4}$ be the set of all $\\binom{8}{4}=70$ ordered words with four copies of each of two letters.",
+      "id": "ordered-words-and-count",
+      "lean_fragment": "def hagele44Words : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (hagele44Words 0 b).map (false :: ·)\n  | a + 1, 0 => (hagele44Words a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (hagele44Words a (b + 1)).map (true :: ·) ++\n      (hagele44Words (a + 1) b).map (false :: ·)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $w\\in\\mathcal W_{4,4}$, write $w(A,B)$ for the matrix product obtained by substituting $A$ and $B$ for the two letters and multiplying in word order.",
+      "id": "ordered-matrix-evaluation",
+      "lean_fragment": "noncomputable def hagele44Eval {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * hagele44Eval A B w\n  | false :: w => B * hagele44Eval A B w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{Tr}\\bigl((AB)^4\\bigr)\\le\n\\frac{1}{70}\\sum_{w\\in\\mathcal W_{4,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n$$",
+      "id": "normalized-inequality",
+      "lean_fragment": "noncomputable def hagele44MeanTrace {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  ((hagele44Words 4 4).map fun w => (Matrix.trace (hagele44Eval A B w)).re).sum / 70\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ),\n    A.PosSemidef → B.PosSemidef →\n      (Matrix.trace ((A * B) ^ 4)).re ≤ hagele44MeanTrace A B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word average is real because reversing a word conjugates its trace. The trace on the left is real by taking adjoints and using cyclicity. The Lean target compares real parts and includes $d=0$, where both sides are zero.",
+      "id": "real-traces-and-empty-dimension",
+      "lean_fragment": "∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ),\n    A.PosSemidef → B.PosSemidef →\n      (Matrix.trace ((A * B) ^ 4)).re ≤ hagele44MeanTrace A B",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b5f08eb94ec9eb4dd9cb57ed1281c6c2b7e27bd",
+  "reading": {
+    "en": {
+      "contribution": "The target lists all seventy ordered words with four copies of each factor, takes the mean of their real traces, and compares it with the real trace of the fourth power of the product in every finite dimension.",
+      "credit": "Daniel Hägele stated the product comparison and proved the four-and-four case through dimension two in Theorem Two. Trureturing supplied the all-dimensional product proof cited in the fourth reference.",
+      "motivation": "The refined lower bound compares an average of word traces with a single evenly spread product. The four-and-four case is the first equal pair of letter counts beyond the paper’s three-dimensional results.",
+      "statement": "Let $d$ be a positive integer and let $A,B\\in M_d(\\mathbb C)$ be positive semidefinite matrices. Let $\\mathcal W_{4,4}$ be the set of all $\\binom{8}{4}=70$ ordered words with four copies of each of two letters. For $w\\in\\mathcal W_{4,4}$, write $w(A,B)$ for the matrix product obtained by substituting $A$ and $B$ for the two letters and multiplying in word order.\n\nDoes the inequality\n$$\n\\operatorname{Tr}\\bigl((AB)^4\\bigr)\\le\n\\frac{1}{70}\\sum_{w\\in\\mathcal W_{4,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n$$\nhold for every such $d,A,B$? Here $\\operatorname{Tr}$ is the ordinary matrix trace. The word average is real because reversing a word conjugates its trace. The trace on the left is real by taking adjoints and using cyclicity. The Lean target compares real parts and includes $d=0$, where both sides are zero.",
+      "title": "The refined Bessis–Moussa–Villani product lower bound at (4,4) in all finite dimensions"
+    },
+    "zh": {
+      "contribution": "冻结目标枚举两类因子各四个的七十个有序字，计算各字的迹取实部后的平均值，并在任意有限维比较该平均值与交替乘积四次幂的迹实部。",
+      "credit": "Daniel Hägele 在预印本第一节陈述乘积比较，并在定理二证明两类因子各四个、维数至多为二的情形。第四条引文所列的 Trureturing 声明证明了任意有限维的情形。",
+      "motivation": "精细下界比较所有有序字的平均迹与交替乘积的迹。两种字母各出现四次，是原文三维结果尚未覆盖的首个两类字母数相同的情形。",
+      "statement": "设 $d$ 为任意正整数，$A,B\\in M_d(\\mathbb C)$ 为正半定矩阵。令 $\\mathcal W_{4,4}$ 为由两种字母各出现四次构成的全部 $\\binom{8}{4}=70$ 个有序字。对每个 $w\\in\\mathcal W_{4,4}$，令 $w(A,B)$ 表示用 $A,B$ 代替这两种字母后，按照字母顺序相乘所得的矩阵。\n\n对所有这样的 $d,A,B$，是否都有\n$$\n\\operatorname{Tr}\\bigl((AB)^4\\bigr)\\le\n\\frac{1}{70}\\sum_{w\\in\\mathcal W_{4,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n$$\n成立？这里 $\\operatorname{Tr}$ 是通常的矩阵迹。反转字的顺序会将其迹变为复共轭，因此右侧的平均值为实数。由取伴随和迹的循环性，左侧也是实数。Lean 目标比较两侧的实部，并包含两侧都为零的 $d=0$ 情形。",
+      "title": "精细 Bessis–Moussa–Villani 不等式在任意有限维的 (4,4) 乘积迹下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-093522-BC74-RefinedBMV44ProductAllDimensions",
+  "review_scope": {
+    "boundary_cases": "The empty dimension has zero traces on both sides. Singular factors are admitted and a zero factor forces all full word traces and the product trace to vanish.",
+    "correspondence": {
+      "conclusion": "The trace of the fourth power of the product is at most the mean of the seventy word traces. Taking real parts keeps the same comparison because both aggregate quantities are real.",
+      "correspondence": "Four equal counts make the first matrix spectral exponent one. Trace linearity and the word list convert the paper’s normalized coefficient trace into the Lean mean with the same comparison direction.",
+      "definitions": "The coefficient word sum in the introduction sums the ordered products of two letters. The two Boolean labels distinguish their occurrences and the normalization divides the trace sum by seventy.",
+      "hypotheses": "The factors are complex positive semidefinite matrices of a common arbitrary finite size. Singular inputs are included, and the hypotheses involve neither exponentials nor commutative factors.",
+      "reviewer": "site-review-URGg1PceYbDkcgWaNoD2Shu0F6OqgvaB6jRUWOe6wHo",
+      "scope": "Theorem Two covers this word count through dimension two. The registered statement includes all finite dimensions. Lemma Two relates it to the separate exponential conjecture explicitly presented in the introduction.",
+      "source_statement": "Page two of Daniel Hägele’s preprint states the stronger product comparison. This registration takes four copies of each factor, the first uncovered equal-count case named in the third remark of Section Seven."
+    },
+    "dependencies": "The frozen statement depends on Mathlib and its explicit word and mean definitions. The solution adapter uses the fixed product declaration cited in the fourth reference.",
+    "domains": "The dimension is a natural number in Lean. Both finite row and column index types have that same size and all entries are complex.",
+    "nonvacuity": "The identity matrices are admissible in every positive dimension. All seventy words then evaluate to the identity and both traces in the comparison equal the dimension.",
+    "preparer": "site-publication-1b5f08eb94ec9eb4dd9cb57ed1281c6c2b7e27bd",
+    "reviewer": "site-review-URGg1PceYbDkcgWaNoD2Shu0F6OqgvaB6jRUWOe6wHo",
+    "source_sha256": "0850f23866efff3c5f802409988af523fd6574deb7c2783b5cf2fbb3fc2561f4",
+    "target_digest": "3b6f4a70127eb449372dc5d6b348f584e150ea8f122785d261f626829f1c103e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "arXiv:2611.00129v1, p. 2, §1, (Eₙ,ₘ) at n=m=4 and Theorem 2. See p. 3, Lemma 2, and p. 8, §7(iii).",
+    "path": "README.md",
+    "prior_credit": "Daniel Hägele states the product comparison and proves its (4,4) case through dimension two in Theorem 2. The TrureTuring proof RefinedBMV.product_bound44 establishes it for all finite dimensions, including singular positive semidefinite inputs, at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "1b5f08eb94ec9eb4dd9cb57ed1281c6c2b7e27bd",
+    "sha256": "0850f23866efff3c5f802409988af523fd6574deb7c2783b5cf2fbb3fc2561f4"
+  },
+  "source_digest": "0850f23866efff3c5f802409988af523fd6574deb7c2783b5cf2fbb3fc2561f4",
+  "sources": {
+    "README.md": {
+      "sha256": "0850f23866efff3c5f802409988af523fd6574deb7c2783b5cf2fbb3fc2561f4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder\n\n/-- Ordered words with the specified counts of the first and second letters. -/\ndef hagele44Words : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (hagele44Words 0 b).map (false :: ·)\n  | a + 1, 0 => (hagele44Words a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (hagele44Words a (b + 1)).map (true :: ·) ++\n      (hagele44Words (a + 1) b).map (false :: ·)\n\n/-- Multiply the factors in word order, with true denoting the first factor. -/\nnoncomputable def hagele44Eval {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * hagele44Eval A B w\n  | false :: w => B * hagele44Eval A B w\n\n/-- The mean of the real parts of the seventy word traces. -/\nnoncomputable def hagele44MeanTrace {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  ((hagele44Words 4 4).map fun w => (Matrix.trace (hagele44Eval A B w)).re).sum / 70\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ),\n    A.PosSemidef → B.PosSemidef →\n      (Matrix.trace ((A * B) ^ 4)).re ≤ hagele44MeanTrace A B\n",
+    "state": "preparing",
+    "target_digest": "3b6f4a70127eb449372dc5d6b348f584e150ea8f122785d261f626829f1c103e"
+  },
+  "target_id": "proposition"
+}
