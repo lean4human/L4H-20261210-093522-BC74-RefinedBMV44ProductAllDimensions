@@ -24,6 +24,30 @@
           "value": "在原文三维结果之后的首个等次数情形，将乘积迹比较从二维推广到任意有限维。按引理 2，这是精细猜想在 (4,4) 的指数迹下界的充分条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty dimension has zero traces on both sides. Singular factors are admitted and a zero factor forces all full word traces and the product trace to vanish.",
+        "correspondence": {
+          "conclusion": "The trace of the fourth power of the product is at most the mean of the seventy word traces. Taking real parts keeps the same comparison because both aggregate quantities are real.",
+          "correspondence": "Four equal counts make the first matrix spectral exponent one. Trace linearity and the word list convert the paper’s normalized coefficient trace into the Lean mean with the same comparison direction.",
+          "definitions": "The coefficient word sum in the introduction sums the ordered products of two letters. The two Boolean labels distinguish their occurrences and the normalization divides the trace sum by seventy.",
+          "hypotheses": "The factors are complex positive semidefinite matrices of a common arbitrary finite size. Singular inputs are included, and the hypotheses involve neither exponentials nor commutative factors.",
+          "reviewer": "site-review-URGg1PceYbDkcgWaNoD2Shu0F6OqgvaB6jRUWOe6wHo",
+          "scope": "Theorem Two covers this word count through dimension two. The registered statement includes all finite dimensions. Lemma Two relates it to the separate exponential conjecture explicitly presented in the introduction.",
+          "source_statement": "Page two of Daniel Hägele’s preprint states the stronger product comparison. This registration takes four copies of each factor, the first uncovered equal-count case named in the third remark of Section Seven."
+        },
+        "dependencies": "The frozen statement depends on Mathlib and its explicit word and mean definitions. The solution adapter uses the fixed product declaration cited in the fourth reference.",
+        "domains": "The dimension is a natural number in Lean. Both finite row and column index types have that same size and all entries are complex.",
+        "evidence": {
+          "audit_sha256": "73e670a2d19b67e336f27dd7f8972f9ae44f3b186c9fe442722b4c0c4fa73e13",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ad152b24b58d116b378dd6341a6ce5044a009d9e6cd07811d8b917dbdb8c6d9d"
+        },
+        "nonvacuity": "The identity matrices are admissible in every positive dimension. All seventy words then evaluate to the identity and both traces in the comparison equal the dimension.",
+        "preparer": "site-publication-1b5f08eb94ec9eb4dd9cb57ed1281c6c2b7e27bd",
+        "reviewer": "site-review-URGg1PceYbDkcgWaNoD2Shu0F6OqgvaB6jRUWOe6wHo",
+        "source_sha256": "0850f23866efff3c5f802409988af523fd6574deb7c2783b5cf2fbb3fc2561f4",
+        "target_digest": "3b6f4a70127eb449372dc5d6b348f584e150ea8f122785d261f626829f1c103e"
+      },
       "source": {
         "authors": [
           "Daniel Hägele"
@@ -34,7 +58,7 @@
         "revision": "1b5f08eb94ec9eb4dd9cb57ed1281c6c2b7e27bd",
         "sha256": "0850f23866efff3c5f802409988af523fd6574deb7c2783b5cf2fbb3fc2561f4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3b6f4a70127eb449372dc5d6b348f584e150ea8f122785d261f626829f1c103e"
     }
   }
